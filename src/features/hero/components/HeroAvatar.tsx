@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { HeroAnimation } from "@/shared/components/HeroAnimation";
 import { Terminal, ShieldCheck, Zap, Globe, Clock, CheckCircle2, Copy, Check } from "lucide-react";
 
@@ -6,6 +6,13 @@ export const HeroAvatar = () => {
   const [activeTab, setActiveTab] = useState<"profile" | "procedure">("profile");
   const [copied, setCopied] = useState(false);
   const [uaeTime, setUaeTime] = useState("");
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const updateTime = () => {
@@ -28,7 +35,8 @@ export const HeroAvatar = () => {
   const handleCopy = () => {
     navigator.clipboard.writeText("npx mubeen-cli || curl -s https://portfolio-mxbn.vercel.app");
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   return (

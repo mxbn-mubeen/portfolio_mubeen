@@ -16,14 +16,18 @@ export const HeroContent = () => {
   const [fade, setFade] = useState(true);
 
   useEffect(() => {
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       setFade(false);
-      setTimeout(() => {
+      fadeTimer = setTimeout(() => {
         setCurrentRole((prev) => (prev + 1) % roles.length);
         setFade(true);
       }, 200);
     }, 3200);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (fadeTimer) clearTimeout(fadeTimer);
+    };
   }, []);
 
   return (
